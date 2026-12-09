@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Escalas Haptus · fim da 6x1",
+  "name": "Escalas Haptus · Jornada de trabalho",
   "short_name": "Escalas Haptus",
-  "description": "Escalas de trabalho após o fim da 6x1 (EC 141/2026): teste a escala, calcule a equipe e veja o impacto nos custos. Haptus Assessoria Contábil.",
+  "description": "Anexe o relatório do quadro de horários e veja a situação da sua empresa: a jornada de cada grupo, a conta das horas por dia e por semana e as opções novas. Haptus Assessoria Contábil.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./?origem=app",
@@ -39,41 +39,6 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Testar escala",
-      "short_name": "Testar",
-      "url": "./?origem=atalho#testar",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Custos da mudança",
-      "short_name": "Custos",
-      "url": "./?origem=atalho#custos",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Calcular equipe",
-      "short_name": "Equipe",
-      "url": "./?origem=atalho#equipe",
-      "icons": [
-        {
-          "src": "icons/icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
   ]
 }

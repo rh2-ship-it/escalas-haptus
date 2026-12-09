@@ -1,5 +1,5 @@
 /* Escalas Haptus · service worker: funciona sem internet e atualiza sozinho */
-var VERSAO = '20261208163846', CACHE = 'escalas-' + VERSAO, EXTRA = 'escalas-extra';
+var VERSAO = '20261209170620', CACHE = 'escalas-' + VERSAO, EXTRA = 'escalas-extra';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon.svg'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL.map(function(u){ return new Request(u, {cache: 'reload'}); })); }).then(function(){ return self.skipWaiting(); }));
@@ -15,9 +15,9 @@ self.addEventListener('fetch', function(e){
   var req = e.request; if(req.method !== 'GET') return;
   var url = new URL(req.url);
   /* página: rede primeiro (sempre a versão mais nova); sem internet, a última guardada.
-     empresa.html (análise que vem no link do cliente) fica guardada separada da calculadora */
+     index.html e analise.html (envio do relatório), empresa.html (análise que vem no link) e ferramentas.html (calculadora antiga) ficam guardadas separadas */
   if(req.mode === 'navigate'){
-    var pag = /\/empresa(\.html)?$/.test(url.pathname) ? './empresa.html' : './index.html';
+    var pag = /\/empresa(\.html)?$/.test(url.pathname) ? './empresa.html' : /\/analise(\.html)?$/.test(url.pathname) ? './analise.html' : /\/ferramentas(\.html)?$/.test(url.pathname) ? './ferramentas.html' : './index.html';
     e.respondWith(fetch(req).then(function(res){ if(res.ok && url.origin === location.origin) guarda(CACHE, pag, res); return res; })
       .catch(function(){ return caches.match(pag, {ignoreSearch: true}).then(function(r){ return r || caches.match('./index.html', {ignoreSearch: true}); }); }));
     return;
