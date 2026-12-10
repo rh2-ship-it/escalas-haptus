@@ -1,5 +1,5 @@
 /* Escalas Haptus · service worker: funciona sem internet e atualiza sozinho */
-var VERSAO = '20261210150908', CACHE = 'escalas-' + VERSAO, EXTRA = 'escalas-extra';
+var VERSAO = '20261210154120', CACHE = 'escalas-' + VERSAO, EXTRA = 'escalas-extra';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon.svg'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL.map(function(u){ return new Request(u, {cache: 'reload'}); })); }).then(function(){ return self.skipWaiting(); }));
