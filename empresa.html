@@ -11,7 +11,7 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="haptus-site-versao" content="20261216155813">
+<meta name="haptus-site-versao" content="20261216160207">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
@@ -457,7 +457,7 @@
 <footer>
   <div class="wrap">
     <span><b>Haptus Assessoria Contábil</b> · Orientação geral com base na Emenda Constitucional 141/2026, no Decreto 13.173/2026, na Portaria MTE 2.041/2026 e na liminar do STF de 12/11/2026, com publicações até 27/11/2026.</span>
-    <span>A regra começa em 16/12/2026, uma quarta-feira; usamos segunda-feira, 14/12/2026, para virar a escala com a semana inteira (e 13/12/2027 para as 40h). Os cálculos são estimativas para planejamento e não substituem a análise do caso. Versão de 16/12/2026 15:58. Antes de mudar contratos, fale com a Haptus.</span>
+    <span>A regra começa em 16/12/2026, uma quarta-feira; usamos segunda-feira, 14/12/2026, para virar a escala com a semana inteira (e 13/12/2027 para as 40h). Os cálculos são estimativas para planejamento e não substituem a análise do caso. Versão de 16/12/2026 16:02. Antes de mudar contratos, fale com a Haptus.</span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -540,6 +540,8 @@ Se a pergunta exigir algo que os dados não têm (salário, ativos, convenção)
 2. Informe o horário de hoje de cada funcionário (ou de cada grupo com o mesmo horário).
 3. Escolha a nova jornada de cada um e toque em "Enviar a nova jornada para a Haptus".
 
+Tem gerente que manda na equipe e ganha pelo menos 40% a mais? Marque "É gerente de verdade": para ele, vale só a regra das 2 folgas por semana.
+
 Se preferir, responda aqui que a gente ajuda.`}function haptusGruposPendentes(e,a){var t=ne().filter(function(o){return Ra[o.cod]!==!1});if(!t.length)return e.textContent="Escolha pelo menos uma empresa.",null;var n=["escala","aditivo","concluido"],r=0;if(t=t.filter(function(o){var i=h.andamento[o.cod];return i&&n.indexOf(i.etapa)>=0?(r++,!1):!0}),!t.length)return e.textContent="Todas as empresas escolhidas já estão com a escala definida ou depois.",a.innerHTML="",null;var s=[],l={};return t.forEach(function(o){var i=String(o.cod),p=haptusRaizCnpj(i);if(p&&l[p]){l[p].push(i);return}var c=[i];s.push(c),p&&(l[p]=c)}),{grupos:s,n:t.length,fora:r}}function haptusLembreteGerar(e){var a=d("#rel-links-out"),t=d("#rel-st"),n=haptusGruposPendentes(t,a);if(n){var r=n.grupos,s={length:n.n},l=n.fora;haptusLote=r.map(function(o){return{cods:o,url:haptusSiteAnalise,msg:haptusLembreteMsg(o)}}),t.textContent=haptusLote.length+" lembrete(s) para "+s.length+" empresa(s)"+(l?" · "+(l===1?"1 empresa já com a escala definida ficou de fora":l+" empresas já com a escala definida ficaram de fora"):"")+".",a.innerHTML='<div class="card stack lk-lote"><div class="top-row"><b>Lembrete do prazo (28/12/2026)</b><button type="button" class="btn sm" id="rel-links-csv">Baixar planilha (.csv)</button></div><p class="note">Uma mensagem por cliente (empresas com a mesma raiz de CNPJ vão juntas). Copie e mande no WhatsApp do responsável. O link é o mesmo para todos e não leva dados da empresa. Quando o cliente enviar, cole a mensagem dele na aba Importar.</p>'+haptusLote.map(function(o,i){var p="lk-lemb-"+i;return'<div class="wa"><div class="top-row"><b>'+f(o.cods.map(function(c){return haptusNome(c)+" (cód. "+c+")"}).join(" + "))+'</b><span class="row"><button type="button" class="btn sm" data-copy="#'+p+'">'+q.copy+'Copiar</button><a class="btn ghost sm" href="'+f(haptusWaHref(o.cods,o.msg))+'" target="_blank" rel="noopener">Abrir no WhatsApp</a></span></div><span class="small muted">'+f(haptusContatoLinha(o.cods))+'</span><label class="sr" for="'+p+'">Mensagem</label><textarea id="'+p+'">'+f(o.msg)+"</textarea></div>"}).join("")+"</div>"}}var haptusCards=[{t:"Card quadrado (WhatsApp)",u:haptusSiteAnalise+"/divulgacao/haptus-ferramenta-jornada-quadrado.png"},{t:"Card de stories e status",u:haptusSiteAnalise+"/divulgacao/haptus-ferramenta-jornada-stories.png"}],haptusVigencia=new Date(2026,11,16);function haptusDados(e){var a=h.base[e];return a&&a.dados||{}}function haptusJaCerto(e){return/^4\./.test(String(haptusDados(e).cx||""))}function haptusNomeEtapa(e){var a=h.andamento&&h.andamento[e],t=a&&a.etapa||"afazer",n=(typeof ha!="undefined"?ha:[]).filter(function(r){return r.k===t})[0];return n?n.t:t}function haptusResumoGrupo(e){var a=0,t=0,n=!1,r=!0;e.forEach(function(l){var o=haptusDados(l),i=String(o.cx||"");a+=Number(o.ativos)||0,t+=Number(o.afet)||0,/^Faltam/i.test(i)&&(n=!0),/^4\./.test(i)||(r=!1)});var s=[a+" funcionário"+(a===1?"":"s")];return r?s.push("já dentro da regra"):t&&s.push(t+(t===1?" precisa":" precisam")+" mudar a jornada"),n&&s.push("falta o horário de alguém"),s.join(" · ")}function haptusListaNomes(e){return e.length>1?e.slice(0,-1).join(", ")+" e "+e[e.length-1]:e[0]||""}function haptusApresentarMsg(e){var a=haptusNomesUnicos(e).map(function(m){return"*"+m+"*"}),t=new Date;t.setHours(0,0,0,0);var n=Math.round((haptusVigencia.getTime()-t.getTime())/864e5),r=Math.ceil((haptusPrazo.getTime()-Date.now())/864e5),s=n>1?"A partir de *16/12/2026*, começa":n===1?"A partir de *amanhã, 16/12/2026*, começa":n===0?"*Hoje, 16/12/2026*, começa":"Desde *16/12/2026*, vale",l=s+" a nova regra da jornada de trabalho: cada funcionário passa a ter *2 folgas por semana*, com até *8h24min por dia* e até *42h na semana*, sem redução de salário.",o=`⚠️ *Nova jornada de trabalho*
 
 Olá! Tudo bem? 😊 Aqui é da Haptus, com um recado importante para `+haptusListaNomes(a)+`.
@@ -564,6 +566,8 @@ Para ajudar a se regularizar, criamos uma ferramenta *gratuita*, que funciona pe
 1️⃣ Informe o horário de hoje de cada funcionário (ou de cada grupo com o mesmo horário).
 2️⃣ Veja o que precisa mudar e escolha a nova jornada de cada um.
 3️⃣ Toque em *"Enviar a nova jornada para a Haptus"*.
+
+👔 *Tem gerente?* Se ele manda na equipe e ganha pelo menos 40% a mais, marque *"É gerente de verdade"* na ferramenta. Para ele não há limite de horas, mas continua valendo a regra das *2 folgas por semana*.
 
 `+c+` Com a nova jornada em mãos, atualizamos o cadastro de cada funcionário e informamos o eSocial antes do fechamento da folha.
 
